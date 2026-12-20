@@ -72,8 +72,14 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 .ctlrow input[type=range]{flex:1;min-width:130px}
 .tglbtn{background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;padding:9px 14px;font-family:inherit;font-weight:700;cursor:pointer}
 .tglbtn.sel{background:#0b7a43;color:#fff;border-color:#0b7a43}
+.adslot{margin:14px 0;text-align:center}
+.adslot .adlabel{font-size:.72rem;color:#64748b;letter-spacing:1px;margin-bottom:4px}
+.adslot ins{display:block;background:rgba(255,255,255,.55);border-radius:12px;overflow:hidden}
 .sharebtn{background:#1877f2;color:#fff;border:none;border-radius:12px;font-family:inherit;font-weight:700;padding:12px 20px;cursor:pointer;width:100%;font-size:1.05rem}
-</style></head><body><div class="wrap">
+</style>
+<!-- Google AdSense: publisher ca-pub-1352628395226960 (Auto ads + manual units; ads serve after AdSense site review approval) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1352628395226960" crossorigin="anonymous"></script>
+</head><body><div class="wrap">
 <h1>🌍 বিশ্ব বিলবোর্ড</h1><div class="tag" style="color:#0b4d2e;margin-bottom:0">World Billboard — সারা পৃথিবীর জন্য!</div>
 <div class="tag">মাত্র ২০ টাকায় বিশ্ব বিলবোর্ড দখল করো! 😎</div>
 
@@ -90,6 +96,10 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 
 <button class="bigbtn" onclick="document.getElementById('takeover').scrollIntoView({behavior:'smooth'})">🔥 ২০ টাকায় দখল নাও!</button>
 <button class="sharebtn" id="shareBtn">📸 বিলবোর্ডের ছবি ডাউনলোড / শেয়ার করো</button>
+
+<!-- AdSense slot: below-billboard. Reusing existing display unit 7329904953; create separate units in AdSense console later for per-slot reporting and replace data-ad-slot. -->
+<div class="adslot"><div class="adlabel">বিজ্ঞাপন</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1352628395226960" data-ad-slot="7329904953" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 
 <div class="card"><h2>🤔 কিভাবে কাজ করে?</h2><ol class="steps">
 <li>নিচের ফর্মে তোমার ছবি, নাম আর মেসেজ দাও।</li>
@@ -141,6 +151,10 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 <div class="note">জমা দেওয়ার পর যাচাই করে অনুমোদন দেওয়া হবে। সাধারণত কয়েক ঘণ্টার মধ্যে। ভুল TrxID দিলে অনুমোদন হবে না।</div>
 </div>
 
+<!-- AdSense slot: before-hall-of-fame. Reusing existing display unit 7329904953; create separate units in AdSense console later for per-slot reporting and replace data-ad-slot. -->
+<div class="adslot"><div class="adlabel">বিজ্ঞাপন</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1352628395226960" data-ad-slot="7329904953" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+
 <div class="card"><h2>🏆 আগের মালিকরা (Hall of Fame)</h2><div class="hall" id="hall"><div class="note">এখনো কেউ সরে যায়নি — প্রথম দখলটা তুমিই নাও! 🔥</div></div></div>
 
 <div class="card"><h2>📜 নিয়ম</h2><ul class="steps">
@@ -150,6 +164,10 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 <li>অ্যাডমিন যেকোনো সময় যেকোনো বিলবোর্ড সরিয়ে দিতে পারে।</li>
 <li>একবার দখল নিলে পরের জন না আসা পর্যন্ত তুমিই মালিক — সময়ের কোনো গ্যারান্টি নেই!</li>
 </ul></div>
+
+<!-- AdSense slot: above-shop-band. Reusing existing display unit 7329904953; create separate units in AdSense console later for per-slot reporting and replace data-ad-slot. -->
+<div class="adslot"><div class="adlabel">বিজ্ঞাপন</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1352628395226960" data-ad-slot="7329904953" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 
 <div class="shopad"><div>এই ওয়েবসাইটের স্পন্সর</div><div class="sn">আল আমিন স্টোর</div>
 <div>পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল</div><div>📞 01930669446</div></div>
@@ -359,4 +377,15 @@ function loadPending(){
    $("pendingList").appendChild(div)});
  },e=>{$("pendingList").textContent="লোড হয়নি: "+e.message});
 }
-</script></body></html>
+</script><script>
+// AdSense manual units: request fill; collapse slot gracefully if unfilled (e.g. before approval)
+document.querySelectorAll('ins.adsbygoogle').forEach(function(ins){
+  try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+  setTimeout(function(){
+    if(ins.getAttribute('data-ad-status')==='unfilled' || ins.offsetHeight<10){
+      var box=ins.closest('.adslot'); if(box && ins.getAttribute('data-ad-status')==='unfilled') box.style.display='none';
+    }
+  },4000);
+});
+</script>
+</body></html>
