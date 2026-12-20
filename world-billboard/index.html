@@ -5,7 +5,7 @@
 <meta name="description" content="মাত্র ২০ টাকায় বিশ্ব বিলবোর্ড দখল করো! পৃথিবীর যেকোনো জায়গা থেকে! তোমার ছবি, নাম আর মেসেজ থাকবে সবার চোখের সামনে — যতক্ষণ না পরের জন এসে দখল নেয়।">
 <meta property="og:title" content="বিশ্ব বিলবোর্ড — ২০ টাকায় দখল করো!">
 <meta property="og:description" content="তোমার ছবি আর মেসেজ বিলবোর্ডে! পরের জন দখল না নেওয়া পর্যন্ত তুমিই মালিক।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Baloo+Da+2:wght@500;700;800&family=Noto+Serif+Bengali:wght@600;800&family=Galada&family=Mina:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Hind Siliguri',sans-serif;background:linear-gradient(180deg,#7ec8f7 0%,#bfe6fb 45%,#e8f7e0 100%);color:#123;min-height:100vh}
@@ -54,6 +54,24 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 .pend button{border:none;border-radius:8px;padding:9px 16px;font-family:inherit;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
 .approve{background:#0b7a43;color:#fff}.reject{background:#c0392b;color:#fff}
 .hidden{display:none}
+
+.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.designs button{border:3px solid #ddd;border-radius:12px;padding:10px 6px;cursor:pointer;font-family:inherit;font-weight:700;font-size:.92rem;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.55);min-height:74px}
+.designs button.sel{border-color:#111;transform:scale(1.04);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.designs button span{display:block;font-size:1.5rem}
+.preview{border:8px solid #2b2b2b;border-radius:12px;overflow:hidden;margin:10px 0}
+.preview .inner{padding:18px 14px;text-align:center;color:#fff;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:background .3s}
+.preview img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:5px solid #ffe45e}
+.preview .headline{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
+.board .headline{font-weight:800;font-size:1.5rem;letter-spacing:.5px;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.board .deco,.preview .deco{font-size:1.6rem;letter-spacing:6px}
+.ctlrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.ctlrow label{margin:0}
+.ctlrow select{width:auto;flex:1;min-width:140px}
+.ctlrow input[type=color]{width:54px;height:44px;padding:2px}
+.ctlrow input[type=range]{flex:1;min-width:130px}
+.tglbtn{background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;padding:9px 14px;font-family:inherit;font-weight:700;cursor:pointer}
+.tglbtn.sel{background:#0b7a43;color:#fff;border-color:#0b7a43}
 .sharebtn{background:#1877f2;color:#fff;border:none;border-radius:12px;font-family:inherit;font-weight:700;padding:12px 20px;cursor:pointer;width:100%;font-size:1.05rem}
 </style></head><body><div class="wrap">
 <h1>🌍 বিশ্ব বিলবোর্ড</h1><div class="tag" style="color:#0b4d2e;margin-bottom:0">World Billboard — সারা পৃথিবীর জন্য!</div>
@@ -61,7 +79,7 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 
 <div class="sky"><div class="wire"></div>
 <div class="board"><div class="inner" id="boardInner">
-<div class="sticker" id="bSticker">👑</div>
+<div class="headline" id="bHead"></div><div class="deco" id="bDeco"></div><div class="sticker" id="bSticker">👑</div>
 <img class="owner" id="bPhoto" alt="বিলবোর্ডের মালিক">
 <div class="msg" id="bMsg">লোড হচ্ছে…</div>
 <div class="name" id="bName"></div>
@@ -86,8 +104,32 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 <label>তোমার নাম *</label><input id="fName" maxlength="40" placeholder="যেমন: রাকিব হাসান">
 <label>বিলবোর্ডে কি লিখতে চাও? *</label><textarea id="fMsg" maxlength="90" rows="2" placeholder="যেমন: বিশ্বের সেরা আমি! 😎"></textarea>
 <label>লিংক (ইচ্ছা হলে — ফেসবুক/পেজ/ওয়েবসাইট)</label><input id="fLink" maxlength="200" placeholder="https://…">
-<label>বিলবোর্ডের রং</label><div class="colors" id="colors"></div>
+<label>🎨 বিলবোর্ডের ডিজাইন বেছে নাও (১২টা ফানি ডিজাইন!)</label><div class="designs" id="designs"></div>
 <label>স্টিকার</label><div class="stickers" id="stickers"></div>
+<label>✍️ তোমার লেখা সাজাও</label>
+<div class="ctlrow"><label>ফন্ট</label><select id="tFont">
+<option value="'Hind Siliguri',sans-serif">সাধারণ সুন্দর</option>
+<option value="'Baloo Da 2',cursive">গোলগাল ফানি</option>
+<option value="'Galada',cursive">হাতে লেখা স্টাইল</option>
+<option value="'Noto Serif Bengali',serif">রাজকীয় সিরিয়াস</option>
+<option value="'Mina',sans-serif">ঝকঝকে মোটা</option>
+</select></div>
+<div class="ctlrow"><label>লেখার সাইজ</label><input type="range" id="tSize" min="70" max="160" value="100"><span id="tSizeVal">১০০%</span></div>
+<div class="ctlrow"><label>লেখার রং</label><input type="color" id="tColor" value="#ffffff">
+<button type="button" class="tglbtn sel" id="tBold">B মোটা</button>
+<button type="button" class="tglbtn sel" id="tShadow">ছায়া</button></div>
+<div class="ctlrow"><label>সাজানো</label>
+<button type="button" class="tglbtn" data-align="left">⬅ বামে</button>
+<button type="button" class="tglbtn sel" data-align="center">↔ মাঝখানে</button>
+<button type="button" class="tglbtn" data-align="right">➡ ডানে</button></div>
+<label>👀 লাইভ প্রিভিউ — বিলবোর্ডে ঠিক এমনই দেখাবে</label>
+<div class="preview"><div class="inner" id="pvInner">
+<div class="headline" id="pvHead"></div><div class="deco" id="pvDeco"></div>
+<div id="pvSticker" style="font-size:2rem">👑</div>
+<img id="pvPhoto" alt="প্রিভিউ">
+<div id="pvMsg" style="font-size:1.5rem;font-weight:700;line-height:1.35;word-break:break-word">তোমার মেসেজ এখানে দেখাবে 😎</div>
+<div id="pvName" style="font-size:1.05rem">— তোমার নাম</div>
+</div></div>
 <div class="pay"><b>💸 পেমেন্ট:</b> বিকাশ Send Money <b>২০ টাকা</b> → <b id="bkashNo">01930669446</b>
 <button class="copybtn" onclick="navigator.clipboard&&navigator.clipboard.writeText('01930669446');this.textContent='কপি হয়েছে ✓'">নম্বর কপি করো</button>
 <label>বিকাশ TrxID *</label><input id="fTrx" maxlength="20" placeholder="যেমন: CJ8X9K2LMN">
@@ -132,6 +174,48 @@ const BAD=["fuck","shit","bitch","sex","porn","nude","খানকি","মা�
 let db=null,auth=null,current={...DEFAULT_OWNER},selColor="#0b4d2e",selSticker="👑",photoData="";
 try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth();}catch(e){}
 const $=id=>document.getElementById(id);
+
+const DESIGNS=[
+{id:"polatok",name:"পলাতক!",emoji:"🚨",head:"🚨 পলাতক! ধরিয়ে দিন 🚨",deco:"🔍 👣 🔍",bg:"linear-gradient(160deg,#f5e6c4,#e8cf9a)",frame:"#6b4f1d",text:"#3b2a08",photoBorder:"#6b4f1d"},
+{id:"raja",name:"রাজা",emoji:"👑",head:"👑 মহামান্য রাজা 👑",deco:"✨ 💎 ✨",bg:"linear-gradient(160deg,#4a148c,#7b1fa2)",frame:"#ffd700",text:"#ffe45e",photoBorder:"#ffd700"},
+{id:"hero",name:"সুপারহিরো",emoji:"🦸",head:"💥 সুপারহিরো এসে গেছে! 💥",deco:"⚡ 🦸 ⚡",bg:"linear-gradient(160deg,#0d47a1,#e53935)",frame:"#ffe45e",text:"#ffffff",photoBorder:"#ffe45e"},
+{id:"biye",name:"বিয়ের প্রস্তাব",emoji:"💍",head:"💍 বিয়ে করবে আমাকে? 💍",deco:"🌹 ❤️ 🌹",bg:"linear-gradient(160deg,#fce4ec,#f8bbd0)",frame:"#c2185b",text:"#880e4f",photoBorder:"#c2185b"},
+{id:"jonmodin",name:"জন্মদিন পার্টি",emoji:"🎂",head:"🎉 শুভ জন্মদিন! 🎉",deco:"🎈 🎂 🎈",bg:"linear-gradient(160deg,#ff8a65,#ba68c8)",frame:"#ffffff",text:"#ffffff",photoBorder:"#ffffff"},
+{id:"cricket",name:"ক্রিকেট স্টেডিয়াম",emoji:"🏏",head:"🏏 মাঠ কাঁপানো খেলোয়াড়! 🏏",deco:"🏆 🏏 🏆",bg:"linear-gradient(160deg,#1b5e20,#43a047)",frame:"#ffe45e",text:"#ffffff",photoBorder:"#ffe45e"},
+{id:"cinema",name:"সিনেমার পোস্টার",emoji:"🎬",head:"🎬 এখন সিনেমা হলে চলছে 🎬",deco:"⭐ 🎥 ⭐",bg:"linear-gradient(160deg,#111111,#424242)",frame:"#ffd700",text:"#ffd700",photoBorder:"#ffd700"},
+{id:"mohakash",name:"মহাকাশ",emoji:"🚀",head:"🚀 মহাকাশ থেকে সরাসরি! 🚀",deco:"🪐 ⭐ 🌙",bg:"linear-gradient(160deg,#0b0033,#311b92)",frame:"#80d8ff",text:"#b3e5fc",photoBorder:"#80d8ff"},
+{id:"pirate",name:"পাইরেট",emoji:"🏴‍☠️",head:"🏴‍☠️ সাগরের রাজা! 🏴‍☠️",deco:"⚓ 💰 ⚓",bg:"linear-gradient(160deg,#263238,#00695c)",frame:"#d7ccc8",text:"#ffe082",photoBorder:"#ffe082"},
+{id:"robot",name:"রোবট ভবিষ্যৎ",emoji:"🤖",head:"🤖 ভবিষ্যৎ থেকে এসেছি 🤖",deco:"⚙️ 🔋 ⚙️",bg:"linear-gradient(160deg,#102027,#37474f)",frame:"#00e5ff",text:"#84ffff",photoBorder:"#00e5ff"},
+{id:"eid",name:"ঈদ মোবারক",emoji:"🌙",head:"🌙 ঈদ মোবারক! 🌙",deco:"⭐ 🌙 ⭐",bg:"linear-gradient(160deg,#004d40,#00796b)",frame:"#ffd700",text:"#ffffff",photoBorder:"#ffd700"},
+{id:"prem",name:"প্রেমের চিঠি",emoji:"💌",head:"💌 তোমার জন্য ভালোবাসা 💌",deco:"💕 💌 💕",bg:"linear-gradient(160deg,#fff3e0,#ffccbc)",frame:"#e64a19",text:"#bf360c",photoBorder:"#e64a19"},
+{id:"classic",name:"ক্লাসিক সবুজ",emoji:"🌾",head:"🌍 বিশ্ব বিলবোর্ডের মালিক 🌍",deco:"✨ 🌾 ✨",bg:"linear-gradient(160deg,#0b4d2e,#0b7a43)",frame:"#2b2b2b",text:"#ffffff",photoBorder:"#ffe45e"}
+];
+function designOf(d){return DESIGNS.find(x=>x.id===(d&&d.design))||DESIGNS[DESIGNS.length-1]}
+function textOf(d){return Object.assign({font:"'Hind Siliguri',sans-serif",size:100,color:"",align:"center",bold:true,shadow:true},(d&&d.textStyle)||{})}
+function applyBoard(inner,head,deco,msg,name,photoEl,d){
+ const des=designOf(d),ts=textOf(d);
+ inner.style.background=(d&&d.design)?des.bg:(d&&d.color)||des.bg;
+ inner.style.textAlign=ts.align;inner.style.alignItems=ts.align==="center"?"center":(ts.align==="left"?"flex-start":"flex-end");
+ if(head)head.textContent=des.head; if(deco)deco.textContent=des.deco;
+ const col=ts.color||des.text;
+ [head,deco,msg,name].forEach(el=>{if(el){el.style.color=col;el.style.fontFamily=ts.font}});
+ msg.style.fontSize=(1.7*ts.size/100)+"rem";msg.style.fontWeight=ts.bold?"800":"400";
+ msg.style.textShadow=ts.shadow?"2px 2px 0 rgba(0,0,0,.45)":"none";
+ name.style.textShadow=ts.shadow?"1px 1px 0 rgba(0,0,0,.45)":"none";
+ if(photoEl)photoEl.style.borderColor=des.photoBorder;
+ const board=inner.closest(".board,.preview");if(board)board.style.borderColor=des.frame;
+}
+let selDesign="polatok",selText={font:"'Hind Siliguri',sans-serif",size:100,color:"",align:"center",bold:true,shadow:true};
+function preview(){
+ const d={design:selDesign,textStyle:{...selText},sticker:selSticker};
+ applyBoard($("pvInner"),$("pvHead"),$("pvDeco"),$("pvMsg"),$("pvName"),$("pvPhoto"),d);
+ $("pvMsg").style.fontSize=(1.5*selText.size/100)+"rem";
+ $("pvMsg").textContent=$("fMsg").value.trim()||"তোমার মেসেজ এখানে দেখাবে 😎";
+ $("pvName").textContent="— "+($("fName").value.trim()||"তোমার নাম");
+ $("pvSticker").textContent=selSticker;
+ if(photoData)$("pvPhoto").src=photoData;else $("pvPhoto").src=DEFAULT_OWNER.photo;
+}
+
 function bn(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
 function dur(ms){let s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
  if(d)return bn(d)+" দিন "+bn(h)+" ঘণ্টা";if(h)return bn(h)+" ঘণ্টা "+bn(m)+" মিনিট";if(m)return bn(m)+" মিনিট "+bn(sec)+" সেকেন্ড";return bn(sec)+" সেকেন্ড"}
@@ -139,29 +223,40 @@ function render(){
  $("bPhoto").src=current.photo||DEFAULT_OWNER.photo;
  $("bMsg").textContent=current.message;$("bName").textContent="— "+current.name+(current.link?" 🔗":"");
  $("bSticker").textContent=current.sticker||"👑";
- $("boardInner").style.background=current.color||"#0b4d2e";
+ applyBoard($("boardInner"),$("bHead"),$("bDeco"),$("bMsg"),$("bName"),$("bPhoto"),current);
  if(current.link){$("bName").style.cursor="pointer";$("bName").onclick=()=>window.open(current.link,"_blank")}
 }
 setInterval(()=>{$("timer").textContent="⏱️ "+current.name+" মালিক আছেন: "+dur(Date.now()-(current.since||Date.now()))},1000);
 render();
 function renderHall(list){
  if(!list.length)return;
- $("hall").innerHTML=list.map(h=>`<div class="h"><img src="${h.photo||''}"><div class="hn">${esc(h.name)}</div><div class="hm">${esc(h.message)}</div><div class="hd">মালিক ছিলেন ${dur((h.until||0)-(h.since||0))}</div></div>`).join("");
+ $("hall").innerHTML=list.map(h=>`<div class="h" style="background:${designOf(h).bg};color:${textOf(h).color||designOf(h).text}"><div style="font-weight:800">${designOf(h).emoji} ${esc(designOf(h).name)}</div><img src="${h.photo||''}"><div class="hn">${esc(h.name)}</div><div class="hm">${esc(h.message)}</div><div class="hd">মালিক ছিলেন ${dur((h.until||0)-(h.since||0))}</div></div>`).join("");
 }
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 if(db){
  db.collection("billboard").doc("current").onSnapshot(d=>{if(d.exists){current={...DEFAULT_OWNER,...d.data()};render()}},()=>{});
  db.collection("billboardHistory").orderBy("until","desc").limit(30).onSnapshot(s=>renderHall(s.docs.map(d=>d.data())),()=>{});
 }
-// colour + sticker pickers
-["#0b4d2e","#111111","#7b1d12","#1a3a8f","#6a1b9a","#e65100","#ad1457","#ffffff"].forEach(c=>{
- const b=document.createElement("button");b.style.background=c;if(c===selColor)b.className="sel";
- b.onclick=()=>{selColor=c;document.querySelectorAll("#colors button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};
- $("colors").appendChild(b)});
-["👑","🔥","😎","❤️","⭐","🎉","🌾","🏆","💪","😂"].forEach(s=>{
- const b=document.createElement("button");b.textContent=s;if(s===selSticker)b.className="sel";
- b.onclick=()=>{selSticker=s;document.querySelectorAll("#stickers button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};
+// design + sticker pickers + text editor
+DESIGNS.forEach(des=>{
+ const b=document.createElement("button");b.type="button";b.style.background=des.bg;b.style.color=des.text;
+ b.innerHTML=`<span>${des.emoji}</span>${des.name}`;if(des.id===selDesign)b.className="sel";
+ b.onclick=()=>{selDesign=des.id;document.querySelectorAll("#designs button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+  if(!selText.color)$("tColor").value=des.text.startsWith("#")?des.text:"#ffffff";preview()};
+ $("designs").appendChild(b)});
+["👑","🔥","😎","❤️","⭐","🎉","🌾","🏆","💪","😂"].forEach(st=>{
+ const b=document.createElement("button");b.type="button";b.textContent=st;if(st===selSticker)b.className="sel";
+ b.onclick=()=>{selSticker=st;document.querySelectorAll("#stickers button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");preview()};
  $("stickers").appendChild(b)});
+$("fName").addEventListener("input",preview);$("fMsg").addEventListener("input",preview);
+$("tFont").onchange=e=>{selText.font=e.target.value;preview()};
+$("tSize").oninput=e=>{selText.size=+e.target.value;$("tSizeVal").textContent=bn(selText.size)+"%";preview()};
+$("tColor").oninput=e=>{selText.color=e.target.value;preview()};
+$("tBold").onclick=e=>{selText.bold=!selText.bold;e.target.classList.toggle("sel",selText.bold);preview()};
+$("tShadow").onclick=e=>{selText.shadow=!selText.shadow;e.target.classList.toggle("sel",selText.shadow);preview()};
+document.querySelectorAll("[data-align]").forEach(b=>b.onclick=()=>{selText.align=b.dataset.align;
+ document.querySelectorAll("[data-align]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");preview()});
+preview();
 // photo compress
 $("fPhoto").addEventListener("change",e=>{
  const f=e.target.files[0];if(!f)return;
@@ -169,8 +264,8 @@ $("fPhoto").addEventListener("change",e=>{
   const c=document.createElement("canvas");const scale=Math.min(1,480/Math.max(img.width,img.height));
   c.width=img.width*scale;c.height=img.height*scale;
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  photoData=c.toDataURL("image/jpeg",0.72);
-  if(photoData.length>220000)photoData=c.toDataURL("image/jpeg",0.5);
+  photoData=c.toDataURL("image/jpeg",0.72);preview();
+  if(photoData.length>220000)photoData=c.toDataURL("image/jpeg",0.5);preview();
  };
  img.src=URL.createObjectURL(f);
 });
@@ -186,7 +281,7 @@ $("submitBtn").onclick=async()=>{
  if(!/^01[3-9]\d{8}$/.test(sender))return err.textContent="সঠিক মোবাইল নম্বর লেখো (01XXXXXXXXX)";
  if(!$("fAgree").checked)return err.textContent="নিয়মে টিক দাও আগে";
  const flagged=BAD.some(w=>(name+" "+msg).toLowerCase().includes(w));
- const data={name,message:msg,link,photo:photoData,color:selColor,sticker:selSticker,trx,sender,flagged,status:"pending",createdAt:Date.now()};
+ const data={name,message:msg,link,photo:photoData,design:selDesign,textStyle:{...selText},color:designOf({design:selDesign}).bg,sticker:selSticker,trx,sender,flagged,status:"pending",createdAt:Date.now()};
  if(!db)return err.textContent="সার্ভারে সমস্যা, একটু পরে চেষ্টা করো";
  $("submitBtn").disabled=true;$("submitBtn").textContent="জমা হচ্ছে…";
  try{
@@ -201,15 +296,26 @@ $("submitBtn").onclick=async()=>{
 // share/download canvas image
 $("shareBtn").onclick=()=>{
  const c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");
- x.fillStyle=current.color||"#0b4d2e";x.fillRect(0,0,1080,1080);
- x.fillStyle="#ffe45e";x.font="bold 54px 'Hind Siliguri',sans-serif";x.textAlign="center";
- x.fillText("বিশ্ব বিলবোর্ড",540,90);
+ const des=designOf(current),ts=textOf(current);
+ const grad=x.createLinearGradient(0,0,1080,1080);
+ const cols=des.bg.match(/#[0-9a-fA-F]{6}/g)||["#0b4d2e","#0b7a43"];
+ grad.addColorStop(0,cols[0]);grad.addColorStop(1,cols[cols.length-1]);
+ x.fillStyle=current.design?grad:(current.color||"#0b4d2e");x.fillRect(0,0,1080,1080);
+ x.strokeStyle=des.frame;x.lineWidth=26;x.strokeRect(13,13,1054,1054);
+ const col=ts.color||des.text;x.fillStyle=col;x.textAlign=ts.align;
+ const tx=ts.align==="left"?70:(ts.align==="right"?1010:540);
+ if(ts.shadow){x.shadowColor="rgba(0,0,0,.5)";x.shadowOffsetX=3;x.shadowOffsetY=3}
+ x.font="800 52px "+ts.font;x.fillText(des.head,tx,84);
+ x.font="44px sans-serif";x.fillText(des.deco+" "+(current.sticker||""),tx,146);
  const img=new Image();img.onload=()=>{
-  x.save();x.beginPath();x.arc(540,400,210,0,7);x.clip();x.drawImage(img,330,190,420,420);x.restore();
-  x.fillStyle="#fff";x.font="bold 58px 'Hind Siliguri',sans-serif";
-  wrap(x,current.message,540,720,920,72);
-  x.font="44px 'Hind Siliguri',sans-serif";x.fillText("— "+current.name,540,930);
-  x.font="36px 'Hind Siliguri',sans-serif";x.fillStyle="#ffe45e";
+  x.shadowColor="transparent";x.save();x.beginPath();x.arc(540,400,210,0,7);x.clip();x.drawImage(img,330,190,420,420);x.restore();
+  x.strokeStyle=des.photoBorder;x.lineWidth=12;x.beginPath();x.arc(540,400,210,0,7);x.stroke();
+  if(ts.shadow){x.shadowColor="rgba(0,0,0,.5)";x.shadowOffsetX=3;x.shadowOffsetY=3}
+  x.fillStyle=col;x.textAlign=ts.align;
+  x.font=(ts.bold?"800 ":"400 ")+Math.round(58*ts.size/100)+"px "+ts.font;
+  wrap(x,current.message,tx,720,920,Math.round(72*ts.size/100));
+  x.font="44px "+ts.font;x.fillText("— "+current.name,tx,930);
+  x.font="36px 'Hind Siliguri',sans-serif";x.fillStyle="#ffe45e";x.textAlign="center";
   x.fillText("২০ টাকায় দখল নাও! "+location.href,540,1010);
   const a=document.createElement("a");a.download="world-billboard.png";a.href=c.toDataURL("image/png");a.click();
  };img.src=current.photo||DEFAULT_OWNER.photo;
@@ -234,15 +340,19 @@ function loadPending(){
   const list=s.docs.filter(d=>d.data().status==="pending");
   $("pendingList").innerHTML=list.length?"":"কোনো আবেদন নেই।";
   list.forEach(d=>{const p=d.data();const div=document.createElement("div");div.className="pend";
-   div.innerHTML=`<img src="${p.photo}"><b>${esc(p.name)}</b> ${p.sticker||""}<br>${esc(p.message)}<br>
+   div.innerHTML=`<img src="${p.photo}"><b>${esc(p.name)}</b> ${p.sticker||""}<br>${esc(p.message)}<br><small>ডিজাইন: ${designOf(p).emoji} ${esc(designOf(p).name)} | ফন্ট সাইজ ${bn(textOf(p).size)}%</small><div class="preview" style="max-width:340px"><div class="inner" style="min-height:170px"><div class="headline"></div><div class="deco"></div><img><div class="pmsg" style="font-weight:700;word-break:break-word"></div><div class="pname"></div></div></div>
    <small>TrxID: <b>${esc(p.trx)}</b> | পাঠিয়েছে: ${esc(p.sender)} ${p.flagged?'| ⚠️ <b style="color:red">সন্দেহজনক শব্দ!</b>':""}
    ${p.link?`| <a href="${esc(p.link)}" target="_blank">লিংক</a>`:""}</small><br>
    <button class="approve">✅ অনুমোদন — বিলবোর্ড দাও</button><button class="reject">❌ বাতিল</button><div style="clear:both"></div>`;
-   div.querySelector(".approve").onclick=async()=>{
+   {const inn=div.querySelector(".preview .inner");inn.querySelector("img").src=p.photo;
+  inn.querySelector(".pmsg").textContent=p.message;inn.querySelector(".pname").textContent="— "+p.name;
+  applyBoard(inn,inn.querySelector(".headline"),inn.querySelector(".deco"),inn.querySelector(".pmsg"),inn.querySelector(".pname"),inn.querySelector("img"),p);
+  inn.querySelector(".pmsg").style.fontSize=(1.3*textOf(p).size/100)+"rem";}
+    div.querySelector(".approve").onclick=async()=>{
     if(!confirm(p.name+"-কে বিলবোর্ড দেবে? TrxID "+p.trx+" বিকাশে মিলিয়ে দেখেছো তো?"))return;
     const prev={...current,until:Date.now()};delete prev.link;
     await db.collection("billboardHistory").add({...prev,link:current.link||""});
-    await db.collection("billboard").doc("current").set({name:p.name,message:p.message,photo:p.photo,color:p.color,sticker:p.sticker,link:p.link||"",since:Date.now()});
+    await db.collection("billboard").doc("current").set({name:p.name,message:p.message,photo:p.photo,design:p.design||"classic",textStyle:p.textStyle||null,color:p.color||"",sticker:p.sticker,link:p.link||"",since:Date.now()});
     await d.ref.update({status:"approved"});
    };
    div.querySelector(".reject").onclick=async()=>{if(confirm("বাতিল করবে?"))await d.ref.update({status:"rejected"})};
