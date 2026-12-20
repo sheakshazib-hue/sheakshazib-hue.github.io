@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sheakshazib-hue.github.io/sitemap.xml
