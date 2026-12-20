@@ -22,6 +22,8 @@ h1{text-align:center;font-size:2.1rem;color:#0b4d2e;text-shadow:2px 2px 0 #ffe45
 .board .sticker{font-size:2.2rem}
 .poles{display:flex;justify-content:space-between;padding:0 70px}
 .pole{width:16px;height:90px;background:linear-gradient(90deg,#555,#999,#555)}
+.viewcounter{text-align:center;font-weight:800;background:linear-gradient(180deg,#0b4d2e,#0b7a43);color:#fff;border:3px solid #ffe45e;border-radius:16px;padding:12px 16px;margin:0 auto 12px;width:fit-content;max-width:100%;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:1.12rem;line-height:1.5}
+.viewcounter b{color:#ffe45e;font-size:1.3rem}
 .timer{text-align:center;font-weight:700;background:#fff;border-radius:999px;padding:8px 16px;margin:6px auto;width:fit-content;box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .bigbtn{display:block;width:100%;background:linear-gradient(180deg,#ff4d4d,#c0392b);color:#fff;border:none;border-radius:16px;font-family:inherit;font-size:1.5rem;font-weight:700;padding:18px;cursor:pointer;box-shadow:0 8px 0 #7b1d12;margin:16px 0}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 4px 0 #7b1d12}
@@ -201,6 +203,7 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 </head><body><div class="wrap">
 <h1>🌍 বিশ্ব বিলবোর্ড</h1><div class="tag" style="color:#0b4d2e;margin-bottom:0">World Billboard — সারা পৃথিবীর জন্য!</div>
 <div class="tag">মাত্র ২০ টাকায় বিশ্ব বিলবোর্ড দখল করো! 😎</div>
+<div class="viewcounter hidden" id="viewCounter" aria-live="polite"></div>
 
 <div class="sky"><div class="wire"></div>
 <div class="board"><div class="inner" id="boardInner">
@@ -383,6 +386,30 @@ if(db){
  db.collection("billboard").doc("current").onSnapshot(d=>{if(d.exists){current={...DEFAULT_OWNER,...d.data()};render()}},()=>{});
  db.collection("billboardHistory").orderBy("until","desc").limit(30).onSnapshot(s=>renderHall(s.docs.map(d=>d.data())),()=>{});
 }
+// Real view counter: one count per browser session, daily (Asia/Dhaka) + total.
+// Shows only real Firestore numbers; stays hidden on any error (never fake).
+(async()=>{if(!db)return;
+ const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const totalRef=db.collection("billboardStats").doc("total");
+ const dayRef=db.collection("billboardStats").doc(day);
+ const show=(t,d)=>{const el=$("viewCounter");el.innerHTML="👀 আজকে <b>"+bn(d)+"</b> জন দেখেছে • মোট <b>"+bn(t)+"</b> বার দেখা হয়েছে";el.classList.remove("hidden")};
+ try{
+  let counted=false;try{counted=sessionStorage.getItem("wbViewCounted")==="1"}catch(e){}
+  if(counted){
+   const [t,d]=await Promise.all([totalRef.get(),dayRef.get()]);
+   if(t.exists&&d.exists)show(t.data().count||0,d.data().count||0);
+  }else{
+   const res=await db.runTransaction(async tx=>{
+    const t=await tx.get(totalRef),d=await tx.get(dayRef);
+    const tc=(t.exists?t.data().count||0:0)+1,dc=(d.exists?d.data().count||0:0)+1;
+    tx.set(totalRef,{count:tc});tx.set(dayRef,{count:dc});
+    return{tc,dc};
+   });
+   try{sessionStorage.setItem("wbViewCounted","1")}catch(e){}
+   show(res.tc,res.dc);
+  }
+ }catch(e){/* counter hidden until Firestore rules allow billboardStats */}
+})();
 // design + sticker pickers + text editor
 DESIGNS.forEach(des=>{
  const b=document.createElement("button");b.type="button";b.style.background=des.bg;b.style.color=des.text;
