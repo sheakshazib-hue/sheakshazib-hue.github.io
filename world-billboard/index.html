@@ -76,6 +76,115 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 .adslot .adlabel{font-size:.72rem;color:#64748b;letter-spacing:1px;margin-bottom:4px}
 .adslot ins{display:block;background:rgba(255,255,255,.55);border-radius:12px;overflow:hidden}
 .sharebtn{background:#1877f2;color:#fff;border:none;border-radius:12px;font-family:inherit;font-weight:700;padding:12px 20px;cursor:pointer;width:100%;font-size:1.05rem}
+
+/* ===== Structural billboard designs (researched: highway bulletin, Times Square LED,
+   wanted/movie poster, stadium screen, wedding/birthday card, comic, hologram...) ===== */
+.inner{position:relative;overflow:hidden}
+.inner>*{position:relative;z-index:2}
+.inner .headline{order:1}.inner .deco{order:2}.inner .sticker,#pvSticker{order:3}
+.inner img{order:4}.inner .msg,#pvMsg{order:5}.inner .name,#pvName{order:6}
+/* highway bulletin: road sign headline, photo left, road strip bottom, spotlights */
+.dz-classic{background:linear-gradient(180deg,#8fd3f7 0 62%,#3a3a3a 62% 100%)!important;align-items:flex-start!important;text-align:left!important;padding-bottom:64px}
+.dz-classic::before{content:"💡 💡 💡";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:1.1rem;letter-spacing:38px;z-index:1}
+.dz-classic::after{content:"";position:absolute;left:0;right:0;bottom:26px;height:8px;background:repeating-linear-gradient(90deg,#ffe45e 0 46px,transparent 46px 86px)}
+.dz-classic .headline{background:#0b6e3f;color:#fff!important;padding:8px 18px;border:4px solid #fff;border-radius:10px;transform:rotate(-1.5deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.dz-classic img{border-radius:14px!important;width:150px;height:150px;border:6px solid #fff!important;transform:rotate(-2deg)}
+.dz-classic .msg,.dz-classic #pvMsg{background:rgba(255,255,255,.92);padding:8px 16px;border-radius:12px}
+.dz-classic .name,.dz-classic #pvName{background:#111;color:#ffe45e!important;padding:3px 14px;border-radius:999px}
+/* wanted poster: aged paper, sepia square photo, red stamp headline */
+.dz-polatok{background:repeating-linear-gradient(0deg,#f3e2b8 0 3px,#eed9ab 3px 6px)!important;border:3px dashed #6b4f1d;outline:8px solid #e2c98d;outline-offset:-14px}
+.dz-polatok .headline{color:#b71c1c!important;font-size:2rem;letter-spacing:3px;transform:rotate(-3deg);border:4px solid #b71c1c;padding:2px 16px;border-radius:6px;background:rgba(255,255,255,.35)}
+.dz-polatok img{border-radius:4px!important;filter:sepia(.75) contrast(1.05);border:8px solid #fffdf5!important;box-shadow:0 8px 18px rgba(60,40,0,.45);transform:rotate(1.5deg)}
+.dz-polatok .msg,.dz-polatok #pvMsg{font-family:'Noto Serif Bengali',serif;border-top:2px solid #6b4f1d;border-bottom:2px solid #6b4f1d;padding:6px 10px}
+/* royal throne: curtains, gold double-ring portrait */
+.dz-raja{background:linear-gradient(90deg,#5e0b1e 0 12%,#7b1fa2 12% 88%,#5e0b1e 88%)!important}
+.dz-raja::before{content:"👑";position:absolute;top:2px;left:0;right:0;text-align:center;font-size:2.6rem;z-index:1}
+.dz-raja .headline{margin-top:44px;background:linear-gradient(180deg,#ffe45e,#d4a017);color:#4a148c!important;padding:6px 22px;border-radius:999px;box-shadow:0 4px 0 #8a6408}
+.dz-raja img{border:8px double #ffd700!important;box-shadow:0 0 0 6px #4a148c,0 0 34px #ffd700}
+/* superhero comic: halftone, burst headline, tilted photo right */
+.dz-hero{background:radial-gradient(circle,#ffffff33 2px,transparent 2.6px) 0 0/18px 18px,linear-gradient(135deg,#0d47a1 55%,#e53935 55%)!important;align-items:flex-end!important;text-align:right!important}
+.dz-hero .headline{background:#ffe45e;color:#b71c1c!important;padding:8px 18px;transform:rotate(-4deg) skewX(-8deg);clip-path:polygon(4% 0,100% 8%,96% 100%,0 92%);font-size:1.6rem}
+.dz-hero img{border-radius:10px!important;transform:rotate(4deg);border:8px solid #fff!important;box-shadow:10px 10px 0 #111}
+.dz-hero .msg,.dz-hero #pvMsg{background:#fff;padding:8px 14px;border:4px solid #111;border-radius:16px;transform:rotate(-1deg)}
+/* wedding invitation: oval photo, floral double frame, script */
+.dz-biye{background:radial-gradient(circle at 8% 8%,#f8bbd0 0 34px,transparent 36px),radial-gradient(circle at 92% 8%,#f8bbd0 0 34px,transparent 36px),radial-gradient(circle at 8% 94%,#f8bbd0 0 34px,transparent 36px),radial-gradient(circle at 92% 94%,#f8bbd0 0 34px,transparent 36px),#fff8f0!important;border:4px double #c2185b;outline:2px solid #e8b4c8;outline-offset:-12px}
+.dz-biye .headline{font-family:'Galada',cursive;font-size:1.9rem}
+.dz-biye img{border-radius:50%/42%!important;width:150px;height:190px;border:5px solid #e8b4c8!important;box-shadow:0 0 0 5px #fff,0 0 0 8px #c2185b}
+/* birthday backdrop: bunting + confetti, polaroid */
+.dz-jonmodin{background:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 0/34px 34px,radial-gradient(circle,#ffe45e 2.5px,transparent 3px) 17px 17px/34px 34px,linear-gradient(160deg,#ff8a65,#ba68c8)!important;padding-top:52px}
+.dz-jonmodin::before{content:"";position:absolute;top:0;left:0;right:0;height:38px;background:conic-gradient(from 135deg at 50% 0,#e53935 0 45deg,transparent 45deg) 0 0/56px 38px repeat-x,conic-gradient(from 135deg at 50% 0,#1e88e5 0 45deg,transparent 45deg) 28px 0/56px 38px repeat-x}
+.dz-jonmodin img{border-radius:4px!important;background:#fff;padding:8px 8px 30px;width:168px;height:198px;transform:rotate(-4deg);border:none!important;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.dz-jonmodin .headline{background:#fff;color:#c2185b!important;border-radius:999px;padding:6px 20px;transform:rotate(-2deg)}
+/* cricket stadium LED: floodlights, pitch stripes, scoreboard bar */
+.dz-cricket{background:linear-gradient(180deg,#0a2a4a 0 46%,#2e7d32 46%)!important}
+.dz-cricket::before{content:"✦ ✦ ✦ ✦ ✦";position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font-size:1.5rem;letter-spacing:26px;text-shadow:0 0 16px #fff;z-index:1}
+.dz-cricket::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 42px,transparent 42px 84px)}
+.dz-cricket .headline{margin-top:38px;background:#111;color:#ffe45e!important;padding:6px 18px;border:3px solid #ffe45e;border-radius:8px;font-family:monospace}
+.dz-cricket img{border-radius:16px!important;border:5px solid #fff!important}
+.dz-cricket .msg,.dz-cricket #pvMsg{background:#111;color:#7CFC00!important;padding:8px 16px;border-radius:8px;font-family:monospace}
+/* movie poster: full-bleed photo, title at bottom, credits */
+.dz-cinema{padding:0!important;min-height:430px!important;justify-content:flex-end!important;background:#000!important}
+.dz-cinema img{position:absolute!important;inset:0;width:100%!important;height:100%!important;border-radius:0!important;border:none!important;object-fit:cover;z-index:1;opacity:.92}
+.dz-cinema::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 34%,transparent 48%,rgba(0,0,0,.88));z-index:1}
+.dz-cinema .headline{order:5;margin-top:auto;font-size:1.9rem;color:#ffd700!important;text-shadow:0 3px 10px #000;padding:0 14px}
+.dz-cinema .deco{order:1;margin-top:16px}.dz-cinema .sticker,.dz-cinema #pvSticker{order:2}
+.dz-cinema .msg,.dz-cinema #pvMsg{order:6;padding:0 16px}.dz-cinema .name,.dz-cinema #pvName{order:7;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;padding-bottom:16px}
+/* space: starfield, planet-ring portrait */
+.dz-mohakash{background:radial-gradient(circle,#fff 1.6px,transparent 2.2px) 0 0/42px 42px,radial-gradient(circle,#b3e5fc 1.4px,transparent 2px) 21px 21px/58px 58px,linear-gradient(180deg,#05001f,#311b92)!important;align-items:flex-start!important;text-align:left!important}
+.dz-mohakash img{border-radius:50%!important;box-shadow:0 0 0 10px rgba(128,216,255,.25),0 0 44px #80d8ff;border:4px solid #e1f5fe!important}
+.dz-mohakash .headline{color:#fff!important;text-shadow:0 0 14px #80d8ff}
+.dz-mohakash .msg,.dz-mohakash #pvMsg{background:rgba(10,10,60,.55);border:1px solid #80d8ff;border-radius:14px;padding:8px 14px}
+/* pirate treasure map: parchment, dashed route, compass */
+.dz-pirate{background:radial-gradient(circle at 88% 12%,transparent 0 34px,#8d6e63 35px 37px,transparent 38px),repeating-linear-gradient(45deg,#e8d5a8 0 4px,#e0c892 4px 8px)!important;border:6px solid #6d4c41}
+.dz-pirate::before{content:"🧭";position:absolute;top:10px;right:14px;font-size:2rem;z-index:1}
+.dz-pirate::after{content:"✕";position:absolute;bottom:16px;right:22px;color:#b71c1c;font-size:2.2rem;font-weight:900;z-index:1}
+.dz-pirate .headline{font-family:'Noto Serif Bengali',serif;color:#4e342e!important;transform:rotate(-2deg)}
+.dz-pirate img{border-radius:46% 54% 52% 48%/48% 46% 54% 52%!important;border:5px dashed #6d4c41!important;transform:rotate(-3deg);filter:sepia(.35)}
+/* robot hologram: grid + scanlines, hexagon photo */
+.dz-robot{background:linear-gradient(rgba(0,229,255,.16) 1px,transparent 1px) 0 0/100% 26px,linear-gradient(90deg,rgba(0,229,255,.16) 1px,transparent 1px) 0 0/26px 100%,#07131c!important;border:2px solid #00e5ff;box-shadow:inset 0 0 42px rgba(0,229,255,.45)}
+.dz-robot .headline{font-family:monospace;color:#84ffff!important;text-shadow:0 0 12px #00e5ff;letter-spacing:2px}
+.dz-robot img{border-radius:0!important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:none!important;filter:saturate(1.3) hue-rotate(8deg)}
+.dz-robot .msg,.dz-robot #pvMsg{font-family:monospace;border:1px solid #00e5ff;padding:8px 14px;background:rgba(0,40,60,.6)}
+/* Eid greeting: arch photo, gold frame, mosque silhouette strip */
+.dz-eid{background:radial-gradient(circle at 82% 14%,#ffe45e 0 20px,transparent 22px),linear-gradient(180deg,#00332c,#00796b)!important;border:5px double #ffd700;padding-bottom:58px}
+.dz-eid::after{content:"🕌";position:absolute;bottom:-8px;left:0;right:0;text-align:center;font-size:3.4rem;z-index:1;filter:brightness(.25)}
+.dz-eid img{border-radius:999px 999px 14px 14px!important;width:150px;height:190px;border:5px solid #ffd700!important}
+.dz-eid .headline{font-family:'Galada',cursive;font-size:2rem;color:#ffe45e!important}
+/* love letter: lined paper, polaroid right, stamp */
+.dz-prem{background:repeating-linear-gradient(180deg,#fffaf2 0 30px,#f3d9c8 30px 31px)!important;align-items:flex-end!important;text-align:right!important;border-left:14px solid #f8bbd0}
+.dz-prem::before{content:"💌";position:absolute;top:10px;left:14px;font-size:2rem;transform:rotate(-10deg);z-index:1}
+.dz-prem .headline{font-family:'Galada',cursive;font-size:1.9rem}
+.dz-prem img{border-radius:4px!important;background:#fff;padding:7px 7px 26px;width:158px;height:188px;transform:rotate(4deg);border:none!important;box-shadow:0 10px 22px rgba(120,40,0,.3)}
+/* Times Square LED neon */
+.dz-neon{background:radial-gradient(circle,rgba(255,255,255,.28) 1.5px,transparent 2px) 0 0/14px 14px,#050505!important;border:4px solid #ff2fb3;box-shadow:inset 0 0 34px #ff2fb3,inset 0 0 70px rgba(0,229,255,.55)}
+.dz-neon .headline{color:#ff7ad9!important;text-shadow:0 0 8px #ff2fb3,0 0 22px #ff2fb3,0 0 40px #ff2fb3;font-size:1.8rem;letter-spacing:2px}
+.dz-neon img{border-radius:18px!important;border:4px solid #00e5ff!important;box-shadow:0 0 26px #00e5ff}
+.dz-neon .msg,.dz-neon #pvMsg{color:#aef!important;text-shadow:0 0 12px #00e5ff}
+/* newspaper front page */
+.dz-news{background:#fdfdf8!important;align-items:flex-start!important;text-align:left!important;border:2px solid #111}
+.dz-news .headline{font-family:'Noto Serif Bengali',serif;color:#111!important;font-size:2rem;border-bottom:5px double #111;padding-bottom:6px;width:100%}
+.dz-news .deco{color:#b71c1c!important;font-weight:900;letter-spacing:2px}
+.dz-news img{border-radius:2px!important;filter:grayscale(1);border:2px solid #111!important;width:150px;height:150px}
+.dz-news .msg,.dz-news #pvMsg{font-family:'Noto Serif Bengali',serif;column-count:1;border-left:4px solid #b71c1c;padding-left:12px}
+/* TV breaking news */
+.dz-tv{background:linear-gradient(135deg,#0b2a6b 60%,#1565c0 60%)!important;align-items:flex-end!important;text-align:right!important;padding-bottom:128px;min-height:400px!important}
+.dz-tv .headline{order:7;position:absolute;left:0;right:0;bottom:34px;background:#d32f2f;color:#fff!important;padding:8px 14px;text-align:left;font-size:1.35rem;z-index:3}
+.dz-tv .name,.dz-tv #pvName{order:8;position:absolute;left:0;right:0;bottom:0;background:#111;color:#ffe45e!important;padding:6px 14px;text-align:left;font-family:monospace;z-index:3}
+.dz-tv img{border-radius:12px!important;border:5px solid #fff!important}
+.dz-tv .msg,.dz-tv #pvMsg{background:rgba(255,255,255,.94);padding:8px 14px;border-radius:10px}
+/* chalkboard classroom */
+.dz-chalk{background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.14),transparent 55%),#1e4634!important;border:12px solid #8d6e63;outline:3px dashed rgba(255,255,255,.75);outline-offset:-24px}
+.dz-chalk .headline{font-family:'Galada',cursive;color:#fff!important;text-shadow:0 0 3px #fff}
+.dz-chalk img{border-radius:4px!important;background:#fff;padding:7px 7px 24px;width:158px;height:188px;transform:rotate(-3deg);border:none!important}
+.dz-chalk .msg,.dz-chalk #pvMsg{color:#fff!important;text-decoration:underline wavy rgba(255,228,94,.8) 2px;text-underline-offset:6px}
+/* phone story frame */
+.dz-story{background:linear-gradient(180deg,#833ab4,#fd1d1d 55%,#fcb045)!important;padding:14px}
+.dz-story img{width:100%!important;height:300px!important;border-radius:22px!important;border:5px solid #fff!important}
+.dz-story .headline{background:rgba(0,0,0,.45);color:#fff!important;border-radius:999px;padding:5px 18px}
+.dz-story .msg,.dz-story #pvMsg{background:#fff;border-radius:18px;padding:9px 16px;transform:rotate(-1.5deg)}
+.board.dz-neon,.preview.dz-neon{border-color:#ff2fb3;box-shadow:0 0 28px rgba(255,47,179,.75)}
+.board.dz-cinema,.preview.dz-cinema{border-color:#000}
+.hall .h img{border:3px solid rgba(255,255,255,.8)}
 </style>
 <!-- Google AdSense: publisher ca-pub-1352628395226960 (Auto ads + manual units; ads serve after AdSense site review approval) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1352628395226960" crossorigin="anonymous"></script>
@@ -114,7 +223,7 @@ input,textarea,select{width:100%;padding:12px;border:2px solid #cbd5e1;border-ra
 <label>তোমার নাম *</label><input id="fName" maxlength="40" placeholder="যেমন: রাকিব হাসান">
 <label>বিলবোর্ডে কি লিখতে চাও? *</label><textarea id="fMsg" maxlength="90" rows="2" placeholder="যেমন: বিশ্বের সেরা আমি! 😎"></textarea>
 <label>লিংক (ইচ্ছা হলে — ফেসবুক/পেজ/ওয়েবসাইট)</label><input id="fLink" maxlength="200" placeholder="https://…">
-<label>🎨 বিলবোর্ডের ডিজাইন বেছে নাও (১২টা ফানি ডিজাইন!)</label><div class="designs" id="designs"></div>
+<label>🎨 বিলবোর্ডের ডিজাইন বেছে নাও (১৭টা ফানি ডিজাইন!)</label><div class="designs" id="designs"></div>
 <label>স্টিকার</label><div class="stickers" id="stickers"></div>
 <label>✍️ তোমার লেখা সাজাও</label>
 <div class="ctlrow"><label>ফন্ট</label><select id="tFont">
@@ -206,12 +315,18 @@ const DESIGNS=[
 {id:"robot",name:"রোবট ভবিষ্যৎ",emoji:"🤖",head:"🤖 ভবিষ্যৎ থেকে এসেছি 🤖",deco:"⚙️ 🔋 ⚙️",bg:"linear-gradient(160deg,#102027,#37474f)",frame:"#00e5ff",text:"#84ffff",photoBorder:"#00e5ff"},
 {id:"eid",name:"ঈদ মোবারক",emoji:"🌙",head:"🌙 ঈদ মোবারক! 🌙",deco:"⭐ 🌙 ⭐",bg:"linear-gradient(160deg,#004d40,#00796b)",frame:"#ffd700",text:"#ffffff",photoBorder:"#ffd700"},
 {id:"prem",name:"প্রেমের চিঠি",emoji:"💌",head:"💌 তোমার জন্য ভালোবাসা 💌",deco:"💕 💌 💕",bg:"linear-gradient(160deg,#fff3e0,#ffccbc)",frame:"#e64a19",text:"#bf360c",photoBorder:"#e64a19"},
+{id:"neon",name:"টাইমস স্কয়ার নিওন",emoji:"🌃",head:"🌃 TIMES SQUARE 🌃",deco:"✦ ✦ ✦",bg:"linear-gradient(160deg,#050505,#2a0a2e)",frame:"#ff2fb3",text:"#ff7ad9",photoBorder:"#00e5ff"},
+{id:"news",name:"খবরের কাগজ",emoji:"📰",head:"দৈনিক বিশ্ব বিলবোর্ড",deco:"🔴 ব্রেকিং নিউজ",bg:"linear-gradient(160deg,#fdfdf8,#ece7d8)",frame:"#111111",text:"#111111",photoBorder:"#111111"},
+{id:"tv",name:"টিভি ব্রেকিং নিউজ",emoji:"📺",head:"🔴 BREAKING NEWS",deco:"📡 LIVE",bg:"linear-gradient(160deg,#0b2a6b,#1565c0)",frame:"#d32f2f",text:"#0b2a6b",photoBorder:"#ffffff"},
+{id:"chalk",name:"চকবোর্ড ক্লাস",emoji:"🏫",head:"✏️ আজকের সেরা ছাত্র!",deco:"⭐ ⭐ ⭐",bg:"linear-gradient(160deg,#1e4634,#2e6b4f)",frame:"#8d6e63",text:"#ffffff",photoBorder:"#ffffff"},
+{id:"story",name:"ফোন স্টোরি",emoji:"📱",head:"📱 আমার স্টোরি",deco:"❤️ 🔥 😮",bg:"linear-gradient(160deg,#833ab4,#fd1d1d)",frame:"#833ab4",text:"#c2185b",photoBorder:"#ffffff"},
 {id:"classic",name:"ক্লাসিক সবুজ",emoji:"🌾",head:"🌍 বিশ্ব বিলবোর্ডের মালিক 🌍",deco:"✨ 🌾 ✨",bg:"linear-gradient(160deg,#0b4d2e,#0b7a43)",frame:"#2b2b2b",text:"#ffffff",photoBorder:"#ffe45e"}
 ];
 function designOf(d){return DESIGNS.find(x=>x.id===(d&&d.design))||DESIGNS[DESIGNS.length-1]}
 function textOf(d){return Object.assign({font:"'Hind Siliguri',sans-serif",size:100,color:"",align:"center",bold:true,shadow:true},(d&&d.textStyle)||{})}
 function applyBoard(inner,head,deco,msg,name,photoEl,d){
  const des=designOf(d),ts=textOf(d);
+ inner.className="inner dz-"+des.id;
  inner.style.background=(d&&d.design)?des.bg:(d&&d.color)||des.bg;
  inner.style.textAlign=ts.align;inner.style.alignItems=ts.align==="center"?"center":(ts.align==="left"?"flex-start":"flex-end");
  if(head)head.textContent=des.head; if(deco)deco.textContent=des.deco;
@@ -221,7 +336,8 @@ function applyBoard(inner,head,deco,msg,name,photoEl,d){
  msg.style.textShadow=ts.shadow?"2px 2px 0 rgba(0,0,0,.45)":"none";
  name.style.textShadow=ts.shadow?"1px 1px 0 rgba(0,0,0,.45)":"none";
  if(photoEl)photoEl.style.borderColor=des.photoBorder;
- const board=inner.closest(".board,.preview");if(board)board.style.borderColor=des.frame;
+ const board=inner.closest(".board,.preview");if(board){board.style.borderColor=des.frame;
+  board.className=board.className.replace(/\s*dz-\w+/g,"")+" dz-"+des.id;}
 }
 let selDesign="polatok",selText={font:"'Hind Siliguri',sans-serif",size:100,color:"",align:"center",bold:true,shadow:true};
 function preview(){
@@ -326,13 +442,26 @@ $("shareBtn").onclick=()=>{
  x.font="800 52px "+ts.font;x.fillText(des.head,tx,84);
  x.font="44px sans-serif";x.fillText(des.deco+" "+(current.sticker||""),tx,146);
  const img=new Image();img.onload=()=>{
-  x.shadowColor="transparent";x.save();x.beginPath();x.arc(540,400,210,0,7);x.clip();x.drawImage(img,330,190,420,420);x.restore();
-  x.strokeStyle=des.photoBorder;x.lineWidth=12;x.beginPath();x.arc(540,400,210,0,7);x.stroke();
+  x.shadowColor="transparent";
+  if(des.id==="cinema"||des.id==="story"){x.save();x.globalAlpha=.92;x.drawImage(img,0,0,1080,1080);x.restore();
+   const og=x.createLinearGradient(0,0,0,1080);og.addColorStop(0,"rgba(0,0,0,.5)");og.addColorStop(.55,"rgba(0,0,0,0)");og.addColorStop(1,"rgba(0,0,0,.9)");
+   x.fillStyle=og;x.fillRect(0,0,1080,1080);}
+  else if(["polatok","hero","jonmodin","prem","chalk","news"].includes(des.id)){
+   x.save();x.translate(540,410);x.rotate(des.id==="hero"?.07:-.05);x.fillStyle="#fff";x.fillRect(-225,-245,450,520);
+   if(des.id==="polatok"||des.id==="news")x.filter="sepia(.7)";
+   x.drawImage(img,-205,-225,410,410);x.restore();x.filter="none";}
+  else if(des.id==="biye"||des.id==="eid"){x.save();x.beginPath();x.ellipse(540,410,190,240,0,0,7);x.clip();x.drawImage(img,350,170,380,480);x.restore();
+   x.strokeStyle=des.photoBorder;x.lineWidth=12;x.beginPath();x.ellipse(540,410,190,240,0,0,7);x.stroke();}
+  else{x.save();x.beginPath();x.arc(540,400,210,0,7);x.clip();x.drawImage(img,330,190,420,420);x.restore();
+   x.strokeStyle=des.photoBorder;x.lineWidth=12;x.beginPath();x.arc(540,400,210,0,7);x.stroke();
+   if(des.id==="neon"||des.id==="robot"){x.shadowColor=des.photoBorder;x.shadowBlur=34;x.stroke();x.shadowBlur=0;}}
   if(ts.shadow){x.shadowColor="rgba(0,0,0,.5)";x.shadowOffsetX=3;x.shadowOffsetY=3}
   x.fillStyle=col;x.textAlign=ts.align;
   x.font=(ts.bold?"800 ":"400 ")+Math.round(58*ts.size/100)+"px "+ts.font;
   wrap(x,current.message,tx,720,920,Math.round(72*ts.size/100));
   x.font="44px "+ts.font;x.fillText("— "+current.name,tx,930);
+  if(des.id==="tv"){x.fillStyle="#d32f2f";x.fillRect(0,880,1080,86);x.fillStyle="#fff";x.textAlign="left";x.font="800 48px sans-serif";x.fillText("🔴 BREAKING NEWS",40,940);}
+  if(des.id==="news"){x.strokeStyle="#111";x.lineWidth=6;x.beginPath();x.moveTo(60,120);x.lineTo(1020,120);x.stroke();}
   x.font="36px 'Hind Siliguri',sans-serif";x.fillStyle="#ffe45e";x.textAlign="center";
   x.fillText("২০ টাকায় দখল নাও! "+location.href,540,1010);
   const a=document.createElement("a");a.download="world-billboard.png";a.href=c.toDataURL("image/png");a.click();
